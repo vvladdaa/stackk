@@ -1,0 +1,108 @@
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+class Stack
+{
+    enum { EMPTY = -1 };
+
+    int* arr;
+    int size;
+    int topIndex;
+
+public:
+    Stack(int size)
+    {
+        if (size <= 0)
+            throw invalid_argument("Stack size must be greater than 0");
+
+        this->size = size;
+        arr = new int[size];
+        topIndex = EMPTY;
+    }
+
+    Stack(const Stack& other) = delete;
+
+    bool IsFull() const
+    {
+        return topIndex == size - 1;
+    }
+
+    bool IsEmpty() const
+    {
+        return topIndex == EMPTY;
+    }
+
+    void Push(int element)
+    {
+        if (IsFull())
+            throw overflow_error("Stack overflow");
+
+        arr[++topIndex] = element;
+    }
+
+    int Pop()
+    {
+        if (IsEmpty())
+            throw underflow_error("Stack underflow");
+
+        return arr[topIndex--];
+    }
+
+    int Peek() const
+    {
+        if (IsEmpty())
+            throw underflow_error("Stack is empty");
+
+        return arr[topIndex];
+    }
+
+    int GetCount() const
+    {
+        return topIndex + 1;
+    }
+
+    void Print() const
+    {
+        if (IsEmpty())
+        {
+            cout << "Stack is empty\n";
+            return;
+        }
+
+        for (int i = 0; i <= topIndex; i++)
+            cout << arr[i] << " ";
+
+        cout << endl;
+    }
+
+    ~Stack()
+    {
+        delete[] arr;
+    }
+};
+
+int main()
+{
+    try
+    {
+        Stack st(10);
+
+        st.Push(11);
+        st.Push(20);
+        st.Push(31);
+        st.Push(14);
+
+        st.Print();
+        cout << "Last element: " << st.Peek() << endl;
+
+        while (!st.IsEmpty())
+        {
+            cout << st.Pop() << endl;
+        }
+    }
+    catch (const exception& e)
+    {
+        cout << "Error: " << e.what() << endl;
+    }
+}
